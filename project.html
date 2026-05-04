@@ -10,9 +10,16 @@
 
 <link rel="stylesheet" href="project.css">
 <base target="_blank">
+<base target="_blank">
 </head>
 
 <body>
+<!-- VIDEO BACKGROUND -->
+<video autoplay muted loop playsinline class="video-background">
+  <source src="c:\Users\joshua\Downloads\113368-697718069.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<div class="video-overlay"></div>
 
 <!-- REGISTER -->
 <div id="registerPage">
@@ -54,12 +61,12 @@
     </div>
 
     <ul class="sidebar-nav">
-      <li><a href="#" class="active" id="nav-experience" onclick="switchPage('experience'); return false;"><span>📋</span> Experience</a></li>
-      <li><a href="#" id="nav-settings" onclick="switchPage('settings'); return false;"><span>⚙️</span> Settings</a></li>
+      <li><a href="#" class="active" id="nav-experience" onclick="switchPage('experience'); return false;"><span></span> Experience</a></li>
+      <li><a href="#" id="nav-settings" onclick="switchPage('settings'); return false;"><span></span> Settings</a></li>
     </ul>
 
     <div class="sidebar-footer">
-      <button class="btn btn-secondary" onclick="showLogoutModal()" style="width:100%; margin-bottom:8px;">🚪 Sign Out</button>
+      <button class="btn btn-secondary" onclick="showLogoutModal()" style="width:100%; margin-bottom:8px;"> Sign Out</button>
       Portfolio Dashboard v1.0
     </div>
   </div>
@@ -142,16 +149,16 @@
       <!-- Settings Navigation -->
       <div class="settings-nav">
         <button class="settings-nav-item active" onclick="switchSettingsTab('profile')">
-          <span>👤</span> Profile
+          <span></span> Profile
         </button>
         <button class="settings-nav-item" onclick="switchSettingsTab('security')">
-          <span>🔒</span> Security
+          <span></span> Security
         </button>
         <button class="settings-nav-item" onclick="switchSettingsTab('preferences')">
-          <span>🎨</span> Preferences
+          <span></span> Preferences
         </button>
         <button class="settings-nav-item" onclick="switchSettingsTab('danger')">
-          <span>⚠️</span> Danger Zone
+          <span></span> Danger Zone
         </button>
       </div>
 
@@ -167,7 +174,7 @@
             <div class="profile-preview">
               <div class="profile-preview-avatar" id="settingsAvatar">
                 <span id="settingsAvatarText">?</span>
-                <div class="avatar-overlay" onclick="document.getElementById('avatarInput').click()">📷</div>
+                <div class="avatar-overlay" onclick="document.getElementById('avatarInput').click()"><img src="c:\Users\joshua\Downloads\add_a_photo_outlined.svg" alt=""></div>
               </div>
               <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="updateAvatar(this)">
               <div class="profile-preview-info">
@@ -398,7 +405,7 @@
 <!-- LOGOUT CONFIRMATION MODAL -->
 <div class="modal-overlay" id="logoutModal">
   <div class="modal">
-    <h3>🚪 Sign Out?</h3>
+    <h3> Sign Out?</h3>
     <p>Are you sure you want to sign out?.</p>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="hideLogoutModal()">No</button>
