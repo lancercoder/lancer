@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="project.css">
 <base target="_blank">
 <base target="_blank">
+<base target="_blank">
 </head>
 
 <body>
@@ -63,6 +64,7 @@
     <ul class="sidebar-nav">
       <li><a href="#" class="active" id="nav-experience" onclick="switchPage('experience'); return false;"><span></span> Experience</a></li>
       <li><a href="#" id="nav-settings" onclick="switchPage('settings'); return false;"><span></span> Settings</a></li>
+      <li class="share-link"><a href="#view" onclick="openPublicProfile(); return false;" target="_blank"><span>🌐</span> View Public Profile</a></li>
     </ul>
 
     <div class="sidebar-footer">
@@ -432,6 +434,75 @@
 
 <!-- TOAST -->
 <div id="toast" class="toast"></div>
+
+
+<!-- PUBLIC PROFILE VIEW (read-only for third parties) -->
+<div class="public-profile-with-sidebar" id="publicProfilePage">
+
+  <!-- PUBLIC SIDEBAR -->
+  <div class="public-sidebar">
+    <div class="public-sidebar-brand">
+      <div class="brand-icon">◆</div>
+      <div class="brand-text">Portfolio</div>
+    </div>
+
+    <div class="public-sidebar-avatar" id="publicAvatar">?</div>
+    <div class="public-sidebar-name" id="publicName">—</div>
+    <div class="public-sidebar-job" id="publicJob">—</div>
+    <div class="public-sidebar-bio" id="publicBio"></div>
+
+    <div class="public-sidebar-info">
+      <div class="public-sidebar-info-item" id="publicLocationWrap" style="display:none;">
+        <span>📍</span> <span id="publicLocation"></span>
+      </div>
+      <div class="public-sidebar-info-item" id="publicWebsiteWrap" style="display:none;">
+        <span>🔗</span> <a id="publicWebsite" href="#" target="_blank">Website</a>
+      </div>
+      <div class="public-sidebar-info-item" id="publicEmailWrap" style="display:none;">
+        <span>✉️</span> <a id="publicEmail" href="mailto:">Email</a>
+      </div>
+      <div class="public-sidebar-info-item" id="publicPhoneWrap" style="display:none;">
+        <span>📞</span> <span id="publicPhone"></span>
+      </div>
+    </div>
+
+    <div class="public-sidebar-stats">
+      <div class="public-sidebar-stat">
+        <span class="public-sidebar-stat-label">Experiences</span>
+        <span class="public-sidebar-stat-value" id="publicExpCount">0</span>
+      </div>
+      <div class="public-sidebar-stat">
+        <span class="public-sidebar-stat-label">Member Since</span>
+        <span class="public-sidebar-stat-value" id="publicMemberSince">—</span>
+      </div>
+    </div>
+
+    <div class="public-sidebar-verified" id="publicVerifiedWrap" style="display:none;">
+      <span>✅ Verified Account</span>
+    </div>
+
+    <div class="public-sidebar-footer">
+      <p>Portfolio &copy; 2026</p>
+    </div>
+  </div>
+
+  <!-- PUBLIC MAIN CONTENT -->
+  <div class="public-main-content">
+    <div class="content-header">
+      <h1>Experience</h1>
+      <p>Work history and projects</p>
+    </div>
+    <div id="publicList"></div>
+  </div>
+</div>
+
+<!-- PUBLIC NOT FOUND -->
+<div class="public-not-found" id="publicNotFound">
+  <h2>😕</h2>
+  <h3 style="color:#fff;font-size:24px;margin-bottom:8px;">Profile Not Found</h3>
+  <p>This portfolio doesn't exist or has been removed.</p>
+  <button class="btn btn-sm" onclick="window.location.hash='';window.location.reload();" style="width:auto;">Go to Dashboard</button>
+</div>
 
 </body>
 <script src="project.js"></script>

@@ -38,6 +38,12 @@ function switchSettingsTab(tab) {
 
 /* ─── INIT ─── */
 function initApp() {
+  // If hash is #view, show public profile instead
+  if (window.location.hash === '#view') {
+    checkHash();
+    return;
+  }
+
   let user = JSON.parse(localStorage.getItem("user"));
   if (user) {
     showApp(user);
@@ -56,7 +62,7 @@ function register() {
     return;
   }
 
-  let user = { name, email, job, verified: false, bio: '', location: '', website: '', phone: '' };
+  let user = { name, email, job, verified: false, bio: '', location: '', website: '', phone: '', memberSince: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) };
   localStorage.setItem("user", JSON.stringify(user));
   showApp(user);
   showToast("Account created successfully!", "success");
@@ -404,5 +410,140 @@ function showToast(message, type) {
     toastEl.classList.remove('show');
   }, 3000);
 }
+
+
+
+/* ─── PUBLIC PROFILE ─── */
+function openPublicProfile() {
+  // Open in new tab with hash
+  let user = JSON.parse(localStorage.getItem("user"));
+  if (!user) {
+    showToast("No profile to display. Create an account first.", "error");
+    return;
+  }
+  window.open(window.location.pathname + '#view', '_blank');
+}
+
+function checkHash() {
+  let hash = window.location.hash;
+  if (hash === '#view') {
+    showPublicProfile();
+  } else if (hash === '#view' && !localStorage.getItem("user")) {
+    showPublicNotFound();
+  }
+}
+
+function showPublicProfile() {
+  let user = JSON.parse(localStorage.getItem("user"));
+  let projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+  if (!user) {
+    showPublicNotFound();
+    return;
+  }
+
+  // Hide everything else
+  registerPage.style.display = 'none';
+  app.style.display = 'none';
+  document.getElementById('publicNotFound').classList.remove('active');
+
+  // Show public profile
+  let publicPage = document.getElementById('publicProfilePage');
+  publicPage.classList.add('active');
+
+  // Populate user info
+  document.getElementById('publicName').innerText = user.name || 'Anonymous';
+  document.getElementById('publicJob').innerText = user.job || '';
+  document.getElementById('publicBio').innerText = user.bio || '';
+
+  let avatarEl = document.getElementById('publicAvatar');
+  if (user.avatar) {
+    avatarEl.innerHTML = `<img src="${user.avatar}">`;
+  } else {
+    avatarEl.innerText = (user.name || '?').charAt(0).toUpperCase();
+  }
+
+  // Show/hide meta items
+  if (user.location) {
+    document.getElementById('publicLocation').innerText = user.location;
+    document.getElementById('publicLocationWrap').style.display = 'flex';
+  }
+  if (user.website) {
+    document.getElementById('publicWebsite').href = user.website;
+    document.getElementById('publicWebsiteWrap').style.display = 'flex';
+  }
+  if (user.email) {
+    document.getElementById('publicEmail').href = 'mailto:' + user.email;
+    document.getElementById('publicEmailWrap').style.display = 'flex';
+  }
+  if (user.phone) {
+    document.getElementById('publicPhone').innerText = user.phone;
+    document.getElementById('publicPhoneWrap').style.display = 'flex';
+  }
+  if (user.verified) {
+    document.getElementById('publicVerifiedWrap').style.display = 'flex';
+  }
+
+  // Populate experiences
+  let listEl = document.getElementById('publicList');
+  listEl.innerHTML = '';
+
+  projects = projects.filter(item => item && item.title && item.company);
+
+  if (projects.length === 0) {
+    listEl.innerHTML = `
+      <div class="public-empty">
+        <div class="public-empty-icon">📂</div>
+        <h3 style="color:rgba(255,255,255,0.7);margin-bottom:8px;">No experiences yet</h3>
+        <p>This user hasn't added any work experiences.</p>
+      </div>
+    `;
+    return;
+  }
+
+  projects.forEach(item => {
+    let div = document.createElement('div');
+    div.className = 'public-card';
+
+    let preview = `<div class="public-card-preview">📄</div>`;
+    if (item.fileData && item.fileData.startsWith("data:image")) {
+      preview = `<div class="public-card-preview"><img src="${item.fileData}"></div>`;
+    } else if (item.fileName) {
+      const ext = item.fileName.split('.').pop().toLowerCase();
+      const iconMap = { pdf: '📕', doc: '📘', docx: '📘' };
+      preview = `<div class="public-card-preview">${iconMap[ext] || '📄'}</div>`;
+    }
+
+    div.innerHTML = `
+      <div class="public-card-header">
+        ${preview}
+        <div class="public-card-body">
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.company)}</p>
+          <div class="public-card-meta">
+            <span>${item.fileName || "No attachment"}</span>
+            ${item.fileName ? '<span class="dot"></span><span>' + getFileSize(item.fileData) + '</span>' : ''}
+          </div>
+        </div>
+      </div>
+    `;
+
+    listEl.appendChild(div);
+  });
+}
+
+function showPublicNotFound() {
+  registerPage.style.display = 'none';
+  app.style.display = 'none';
+  document.getElementById('publicProfilePage').classList.remove('active');
+  document.getElementById('publicNotFound').classList.add('active');
+}
+
+// Listen for hash changes
+window.addEventListener('hashchange', checkHash);
+
+
+// Check if we're in public view mode
+checkHash();
 
 initApp();
